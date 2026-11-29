@@ -1,10 +1,10 @@
 /**
- * The Pressure Academy — motion controller (Visual Performance Layer entry).
+ * The Pressure Academy: motion controller (Visual Performance Layer entry).
  *
  * One call per page: initMotion(). It
  *   1. resolves the route's visual posture from js/config/visual-system.js
  *   2. adds `tpa-motion` + `data-visual-intensity` to <html> ONLY when motion
- *      is allowed (global flag on, reduced-motion off) — every motion style in
+ *      is allowed (global flag on, reduced-motion off): every motion style in
  *      assets/css/tpa-motion.css is gated behind that class, so no-JS,
  *      failed-JS, reduced-motion, and globally-disabled all land on the same
  *      static baseline (this also fixes the pre-existing no-JS reveal blackout)
@@ -41,7 +41,7 @@ function setMotionState(routeVisual, allowed) {
   else root.removeAttribute("data-visual-intensity");
 }
 
-/** Shared scroll reveal — one observer, disabled where the route forbids it. */
+/** Shared scroll reveal: one observer, disabled where the route forbids it. */
 function initReveal(routeVisual, allowed) {
   const targets = document.querySelectorAll("[data-reveal]:not(.revealed)");
   if (!targets.length) return;
@@ -66,7 +66,7 @@ function initReveal(routeVisual, allowed) {
 
 /**
  * CSS confirmation feedback, driven by the existing local event layer.
- * registerSender is local-only plumbing — nothing leaves the browser.
+ * registerSender is local-only plumbing: nothing leaves the browser.
  */
 function initInteractionFeedback(allowed) {
   if (!allowed) return;

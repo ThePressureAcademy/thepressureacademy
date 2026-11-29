@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — media manifest resolver.
+ * The Pressure Academy: media manifest resolver.
  *
  * The ONLY module allowed to decide whether a manifest entry may load.
  * Guards (all fail-closed):
@@ -56,8 +56,8 @@ export function resolveVideoLoop(key, pathname) {
 }
 
 /**
- * Resolve a motion asset key. Only the "css" provider is executable today —
- * file-based providers (lottie / fable_export / inline_svg / webgl) resolve
+ * Resolve a motion asset key. Only the "css" provider is executable today.
+ * File-based providers (lottie / fable_export / inline_svg / webgl) resolve
  * to blocked until a real asset exists and a provider path is implemented.
  * That is deliberate: no dependency is added ahead of a real file.
  */

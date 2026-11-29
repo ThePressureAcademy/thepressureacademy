@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — headless Shopify adapter boundary.
+ * The Pressure Academy: headless Shopify adapter boundary.
  *
  * TRUTH: no Shopify store is connected. This module is the single seam where
  * a Storefront API client will live, so pages and config never need to change

@@ -9,6 +9,27 @@
   },
   "routes": [
     {
+      "src": "^/assets/blueprints/pressure-blueprint-preview-v2\\.pdf$",
+      "status": 308,
+      "headers": {
+        "Location": "/assets/blueprints/pressure-blueprint-preview-v3.pdf"
+      }
+    },
+    {
+      "src": "^/assets/social/DispatchTalon_Diagnostic_OG_1200x630\\.png$",
+      "status": 308,
+      "headers": {
+        "Location": "https://dispatchtalon.com/og-diagnostic.png"
+      }
+    },
+    {
+      "src": "^/assets/social/DispatchTalon_(?:Home|Contact|System|DesignPartner|SamplePreview)_OG_1200x630\\.png$",
+      "status": 308,
+      "headers": {
+        "Location": "https://dispatchtalon.com/og-home.png"
+      }
+    },
+    {
       "src": "^/planner(?:/.*)?$",
       "status": 307,
       "headers": {

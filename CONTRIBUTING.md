@@ -3,6 +3,14 @@
 Read [CLAUDE.md](CLAUDE.md) and verify the current code before editing. This
 repository deploys to production from `main`.
 
+## Published copy
+
+The Pressure Systems editorial standard applies to Academy pages, member screens,
+forms, messages, downloads and link previews. Use natural sentence punctuation.
+Remove em dashes, drafting instructions, unfilled editorial placeholders and raw
+AI citation markers before publication. Review the exported PDF and share image
+as well as their source. Preserve factual credits and customer-submitted text.
+
 ## Public repository and deployment boundary
 
 This public repository holds product code and contributor documentation. QA

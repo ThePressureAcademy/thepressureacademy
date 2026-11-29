@@ -1,12 +1,11 @@
 /**
- * The Pressure Academy — proof / authority registry.
+ * The Pressure Academy: proof / authority registry.
  *
  * TRUTH RULES (non-negotiable):
  * - Nothing renders unless `enabled: true` AND the entry is a real, verifiable
  *   asset (real person, real result, real affiliation, with consent).
  * - No fake badges, invented testimonials, or implied federation endorsements.
- * - When no proof is enabled, proof components render the brandFacts strip —
- *   statements that are true of the brand today — or nothing at all.
+ * - When no proof is enabled, proof components render the brandFacts strip only when it contains verified brand facts.
  */
 
 export const proof = [

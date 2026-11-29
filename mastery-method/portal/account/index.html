@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account — Mastery Method Portal</title>
+<title>Account | Mastery Method Portal</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="/assets/logos/TPA_House_Favicon.svg">
 <style>
@@ -43,9 +43,6 @@
   .account-notice p{font-size:.76rem;color:var(--teal-deep);line-height:1.65;font-weight:300}
   .account-notice strong{font-weight:500}
 
-  .prototype-notice{background:var(--amber-wash);border:1px solid rgba(232,168,56,.2);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:16px}
-  .prototype-notice-title{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:#946A20;font-weight:500;margin-bottom:6px}
-  .prototype-notice p{font-size:.78rem;color:var(--ink-muted);line-height:1.65;font-weight:300}
 
   .contact-card{background:var(--white);border-radius:var(--radius-lg);padding:24px 28px;box-shadow:var(--shadow-soft);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
   .contact-card-text{}
@@ -105,7 +102,7 @@
     </div>
     <div class="account-row">
       <span class="account-row-label">First accessed</span>
-      <span class="account-row-val" id="acc-joined">—</span>
+      <span class="account-row-val" id="acc-joined">Not yet recorded</span>
     </div>
     <div class="account-row">
       <span class="account-row-label">Library access</span>
@@ -142,7 +139,7 @@
     <div class="contact-card-text">
       <div class="contact-card-label">Support</div>
       <div class="contact-card-title">Questions? Contact Kirsty directly</div>
-      <p class="contact-card-desc">For questions about your child's programme, blueprint updates, or access issues — reach out to Kirsty. She responds within one business day.</p>
+      <p class="contact-card-desc">For questions about your child's programme, blueprint updates, or access issues, reach out to Kirsty. She responds within one business day.</p>
     </div>
     <a href="/mastery-method/book" class="contact-btn" aria-label="Contact Kirsty">Contact Kirsty</a>
   </div>
@@ -166,7 +163,7 @@ function exitPortal(){
 document.addEventListener('DOMContentLoaded', initAccount);
 
 function initAccount(){
-  // Derive stats from localStorage — honest, no fabrication
+  // Read activity recorded on this device.
   var joined = parseInt(localStorage.getItem('mm_portal_joined')||'0',10);
   var progress = JSON.parse(localStorage.getItem('mm_portal_progress')||'{}');
   var lastRaw = localStorage.getItem('mm_portal_last');
@@ -186,7 +183,7 @@ function initAccount(){
   if(lastRaw){
     try{
       var l = JSON.parse(lastRaw);
-      document.getElementById('acc-last').textContent = l.title || '—';
+      document.getElementById('acc-last').textContent = l.title || 'Not yet recorded';
     }catch(e){}
   }
 

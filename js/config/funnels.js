@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — funnel configuration (seminars, blueprints, campaigns).
+ * The Pressure Academy: funnel configuration (seminars, blueprints, campaigns).
  *
  * TRUTH RULES:
  * - No invented events, athletes, dates, venues, prices, seat counts, or proof.
@@ -33,16 +33,16 @@ export const seminars = [
     headline: "Get the next training announcement.",
     subheadline:
       "Join the update list. Coach, date, venue, format and booking details are released with the event announcement. Joining does not reserve a ticket.",
-    athleteName: null, // real, agreed names only — never invented
+    athleteName: null, // real, agreed names only: never invented
     athleteRole: null, // e.g. "Head coach" / competition credential
-    dateLabel: null, // e.g. "Saturday 12 September 2026" — real dates only
-    timeLabel: null, // e.g. "9:00am — 1:00pm"
-    venueLabel: null, // e.g. "The Pressure Academy HQ" — real venues only
+    dateLabel: null, // e.g. "Saturday 12 September 2026": real dates only
+    timeLabel: null, // e.g. "9:00 am to 1:00 pm"
+    venueLabel: null, // e.g. "The Pressure Academy HQ": real venues only
     city: null,
     country: null,
     capacity: null, // real cap from venue logistics, or null
     spotsRemaining: null, // operator-maintained live count, or null
-    priceLabel: null, // e.g. "$249 AUD" — MUST match the Stripe Payment Link amount
+    priceLabel: null, // e.g. "$249 AUD": MUST match the Stripe Payment Link amount
     currency: "AUD",
     checkoutProvider: "stripe_payment_link", // intended provider; inert until checkoutUrl exists
     checkoutUrl: null, // real Stripe Payment Link (https://buy.stripe.com/…) only
@@ -50,7 +50,7 @@ export const seminars = [
     source: "seminar-founding-pressure-seminar", // hidden `source` on this event's capture form
     heroImage: null, // rights-cleared imagery only
     videoUrl: null,
-    proofItems: [], // real quotes/results only — empty renders no proof section
+    proofItems: [], // real quotes/results only: empty renders no proof section
     includedItems: [], // event-specific inclusions are published with the announcement
     whoItIsFor: [], // experience requirements must come from the announced session
     refundPolicyLabel: null, // set the real policy before status "open"
@@ -92,7 +92,7 @@ export const blueprints = [
   {
     slug: "pressure-blueprint-core",
     status: "free-on-request",
-    title: "The Pressure Blueprint — Core System",
+    title: "The Pressure Blueprint (Core System)",
     line: "pressure-blueprint",
     promise:
       "Teach 30 white-to-blue-belt movements in ten classes. Each lesson gives partners a starting position, a reaction to read and a decision to practise.",
@@ -108,7 +108,7 @@ export const campaigns = [
 ];
 
 /**
- * Order bumps / upsells — placeholder shapes. Nothing renders as purchasable
+ * Order bumps / upsells: placeholder shapes. Nothing renders as purchasable
  * while the parent product/funnel has no live checkout.
  */
 export const orderBumps = [
@@ -125,7 +125,7 @@ export const upsells = [
   {
     id: "upsell-blueprint-after-seminar",
     status: "placeholder",
-    label: "Keep the system after the seminar — The Pressure Blueprint",
+    label: "Keep training after the seminar with The Pressure Blueprint",
     blueprintSlug: "pressure-blueprint-core",
     priceCents: null,
   },
@@ -144,7 +144,7 @@ export function getCampaign(slug) {
 }
 
 export function publicSeminars() {
-  // "closed" is archival and "draft" is private — neither belongs on the board.
+  // "closed" is archival and "draft" is private: neither belongs on the board.
   return seminars.filter((s) =>
     ["interest", "announced", "open", "sold_out"].includes(s.status),
   );

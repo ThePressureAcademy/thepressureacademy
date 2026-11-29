@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — visual system manifest (Visual Performance Layer).
+ * The Pressure Academy: visual system manifest (Visual Performance Layer).
  *
  * Single source of truth for motion intensity, video loops, and motion assets.
  * Pages never hardcode media URLs; they reference manifest KEYS and the media
@@ -10,7 +10,7 @@
  *   ever requested over the network for a placeholder. `src` stays null.
  * - `status: "disabled"` = asset exists but is switched off. Never requested.
  * - `status: "available"` requires a real, verified file path or URL in `src`.
- *   Do not flip to "available" ahead of the file actually existing — the
+ *   Do not flip to "available" ahead of the file actually existing. The
  *   loader will request it and the failure event will tell on you.
  * - Checkout, forms, and navigation must remain fully functional with every
  *   entry here deleted. Motion is enhancement, never infrastructure.
@@ -150,16 +150,12 @@ export const visualSystem = {
     fallbackMode: "static",
   },
 
-  // ── Video loop registry (Higgsfield cinematic loops) ─────────────────────
-  // First real loop activated 2026-07-13 (Higgsfield batch v1, prompt pack:
-  // docs/design/TPA_HIGGSFIELD_PROMPT_PACK.md). The loader still fail-closes
-  // on any entry whose file goes missing; mobile stays poster-first while
-  // maxMobileVideoLoops is 0.
+  // Mobile uses the poster while maxMobileVideoLoops is zero.
   videoLoops: {
     "home-hero": {
       key: "home-hero",
       status: "available", // "placeholder" | "available" | "disabled"
-      provider: "local", // "local" | "cloudflare_stream" | "external" | "higgsfield_export"
+      provider: "local",
       src: "/assets/media/tpa-hero-pressure-loop-v1.mp4",
       mobileSrc: null, // mobile never autoplays at current budgets; poster only
       poster: "/assets/media/tpa-hero-pressure-poster-v1.jpg",
@@ -177,7 +173,7 @@ export const visualSystem = {
 
   // ── Motion asset registry (future Fable 5 / Lottie micro-assets) ─────────
   // css-provider entries are ACTIVE now (they map to classes in
-  // assets/css/tpa-motion.css — no file, no network). File-based providers
+  // assets/css/tpa-motion.css: no file, no network). File-based providers
   // (lottie / fable_export / inline_svg / webgl) stay "placeholder" until a
   // real asset exists AND the loader gains that provider path.
   motionAssets: {

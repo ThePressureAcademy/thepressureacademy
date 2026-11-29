@@ -1,11 +1,11 @@
 /**
- * The Pressure Academy — visual layer events.
+ * The Pressure Academy: visual layer events.
  *
  * Composes the existing retention event layer (js/lib/events.js): every
  * visual event goes through the same track() and buffers ONLY to
- * window.__tpaEvents. Nothing leaves the browser — no provider is installed.
+ * window.__tpaEvents. Nothing leaves the browser: no provider is installed.
  *
- * Names are the contract for future analytics/Klaviyo wiring — do not rename
+ * Names are the contract for future analytics/Klaviyo wiring: do not rename
  * without updating docs/PRESSURE_ACADEMY_VISUAL_EVENT_REGISTER.md.
  */
 

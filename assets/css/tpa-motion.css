@@ -1,12 +1,12 @@
 /* ============================================================
-   The Pressure Academy — motion layer (v1)
+   The Pressure Academy: motion layer (v1)
    Loads AFTER tpa-commerce.css on commerce pages. Every motion
    rule is gated behind html.tpa-motion, which is added ONLY by
    js/lib/media/motion-controller.js when motion is allowed
    (global flag on, prefers-reduced-motion off). Therefore:
    no JS, failed JS, reduced motion, and the global kill switch
    all land on the same static baseline.
-   Cache discipline: assets/* is served immutable — bump ?v= on
+   Cache discipline: assets/* is served immutable: bump ?v= on
    every edit to this file.
    ============================================================ */
 
@@ -79,11 +79,11 @@ video.tpa-video-loop {
   opacity: 0;
 }
 html.tpa-motion .has-video video.tpa-video-loop {
-  opacity: 0.5; /* ambient layer — content stays the subject */
+  opacity: 0.5; /* ambient layer: content stays the subject */
   transition: opacity 600ms ease;
 }
 
-/* Ambient fallback drift — the "premium without video" state.
+/* Ambient fallback drift: the "premium without video" state.
    Transform-only (GPU-cheap), cinematic routes, desktop only. */
 @keyframes tpa-ambient-drift {
   0% { transform: translate3d(-4%, -3%, 0) scale(1.05); }

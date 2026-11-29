@@ -15,7 +15,7 @@
 const GATE_URL = '/mastery-method/portal/';
 
 module.exports = function handler(req, res) {
-  // Clear the session cookie — same Path/flags as when it was set
+  // Clear the session cookie using the original path and flags.
   res.setHeader('Set-Cookie', [
     'mm_session=',
     'Path=/mastery-method/portal/',

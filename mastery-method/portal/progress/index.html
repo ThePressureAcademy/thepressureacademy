@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Progress — Mastery Method Portal</title>
+<title>Progress | Mastery Method Portal</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="/assets/logos/TPA_House_Favicon.svg">
 <style>
@@ -202,14 +202,12 @@
 
 <script>
 /*
- * PROGRESS PAGE — derived from localStorage only.
- * No stats are hardcoded or fabricated. All values reflect actual recorded
- * user activity within this browser session/storage.
+ * Activity is recorded in localStorage on this device.
  *
  * localStorage keys used:
- *   mm_portal_joined   — timestamp (ms) of first portal access
- *   mm_portal_progress — JSON object: { resourceId: { pillar, viewed: bool, title, viewedAt } }
- *   mm_portal_last     — string: last resource title + pillar accessed
+ *   mm_portal_joined: timestamp (ms) of first portal access
+ *   mm_portal_progress: JSON object: { resourceId: { pillar, viewed: bool, title, viewedAt } }
+ *   mm_portal_last: string: last resource title + pillar accessed
  */
 function initProgress(){
   // Initialize join timestamp on first portal load (robustness guard)
@@ -238,7 +236,7 @@ function initProgress(){
   if(joined){
     var daysSince = Math.floor((Date.now()-joined)/86400000);
     var weekNum = Math.max(1, Math.ceil((daysSince+1)/7));
-    document.getElementById('progress-sub').textContent = 'Week '+weekNum+' — '+resourcesViewed+' of '+TOTAL_RESOURCES+' available resources viewed.';
+    document.getElementById('progress-sub').textContent = 'Week '+weekNum+' · '+resourcesViewed+' of '+TOTAL_RESOURCES+' available resources viewed.';
   }
 
   // ── SVG ring
@@ -262,7 +260,7 @@ function initProgress(){
     if(detailEl) detailEl.textContent = count+' of '+total+' resource'+(total===1?'':'s')+' viewed';
   });
 
-  // ── Timeline — build from viewed resources with timestamps
+  // ── Timeline: build from viewed resources with timestamps
   var timelineItems = [];
   viewedIds.forEach(function(id){
     var item = progress[id];

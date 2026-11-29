@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — commerce configuration.
+ * The Pressure Academy: commerce configuration.
  *
  * Single source of truth for product lines, catalogue entries, and checkout
  * provider posture. Pages render FROM this file; edit here, not in page markup.
@@ -19,7 +19,7 @@
 
 export const checkout = Object.freeze({
   provider: "none", // "none" | "shopify" | "stripe" | "samcart"
-  expressCheckout: false, // Shop Pay / Apple Pay / Google Pay — requires live provider
+  expressCheckout: false, // Shop Pay / Apple Pay / Google Pay: requires live provider
   cartStorageKey: "tpa.cart.v1",
   displayCurrency: "AUD",
 });
@@ -105,7 +105,7 @@ export const mats = [
   tatamiMat,
   {
     id: "mat-jigsaw-40",
-    name: "Academy Jigsaw Mat — 40mm",
+    name: "Academy Jigsaw Mat (40 mm)",
     status: "placeholder",
     priceCents: null,
     priceNote: "Pricing and supplier spec to be confirmed",
@@ -117,7 +117,7 @@ export const mats = [
   },
   {
     id: "mat-jigsaw-30",
-    name: "Home Room Jigsaw Mat — 30mm",
+    name: "Home Room Jigsaw Mat (30 mm)",
     status: "placeholder",
     priceCents: null,
     priceNote: "Pricing and supplier spec to be confirmed",

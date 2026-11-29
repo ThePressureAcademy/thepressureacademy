@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — shared commerce UI renderers.
+ * The Pressure Academy: shared commerce UI renderers.
  * Renders FROM config (js/config/*). No invented data here.
  */
 
@@ -57,7 +57,7 @@ export function apparelCard(product) {
   </article>`;
 }
 
-/** Mat system card — considered-purchase frame. */
+/** Mat system card: considered-purchase frame. */
 export function matCard(mat) {
   const specs = [
     mat.coverageM2 ? `${mat.coverageM2}m² per mat` : "Spec'd per floor plan",
@@ -67,7 +67,7 @@ export function matCard(mat) {
   return `
   <article class="product-card" data-product-id="${escapeHtml(mat.id)}">
     <div class="product-body">
-      <span class="badge">Reference spec — supplier confirmation pending</span>
+      <span class="badge">Specification subject to supplier confirmation</span>
       <h3>${escapeHtml(mat.name)}</h3>
       <p class="muted">${escapeHtml(mat.blurb)}</p>
       <ul class="spec-list">
@@ -110,7 +110,7 @@ export function renderAuthorityStrip(el) {
  * form). Fires lead_captured locally on success. Forms MUST carry their own
  * hidden intent/source fields in markup.
  *
- * `onSuccess(form)` (optional) runs after a successful submit — funnel pages
+ * `onSuccess(form)` (optional) runs after a successful submit: funnel pages
  * use it for funnel-specific events (e.g. seminar_interest_submitted) without
  * duplicating the submit plumbing.
  */
@@ -168,7 +168,7 @@ export function trackProductViews(products, surface) {
   );
 }
 
-/** Mobile nav toggle — same interaction pattern as the homepage. */
+/** Mobile nav toggle: same interaction pattern as the homepage. */
 export function initMobileNav() {
   const btn = document.querySelector(".menu-button");
   const nav = document.getElementById("mobile-nav");

@@ -1,10 +1,10 @@
 /**
- * The Pressure Academy — slide-out cart foundation.
+ * The Pressure Academy: slide-out cart foundation.
  *
  * Client-side cart state (localStorage) + drawer UI. This is the retail
  * foundation that a real checkout provider plugs into. While
  * checkout.provider === "none", the checkout CTA renders an honest gated
- * state — it never pretends payment exists.
+ * state: it never pretends payment exists.
  *
  * Pre-order requests go directly to the product or seminar form. Existing
  * cart entries stay on this device and can still be reviewed or edited.

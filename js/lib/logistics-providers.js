@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — logistics provider boundary.
+ * The Pressure Academy: logistics provider boundary.
  *
  * TRUTH: no carrier, freight partner, or 3PL is contracted. This module is
  * the seam where rate quoting and fulfilment handoff will live. Until a
@@ -23,7 +23,7 @@ export function activeProviders() {
 }
 
 /**
- * Freight expectation for heavy goods (mats). Pure messaging helper — the
+ * Freight expectation for heavy goods (mats). Pure messaging helper: the
  * only honest output available before a freight partner exists.
  */
 export function getFreightEstimate({ goods = "mats", regionId = "au" } = {}) {
@@ -41,7 +41,7 @@ export function getFreightEstimate({ goods = "mats", regionId = "au" } = {}) {
   };
 }
 
-/** Fulfilment handoff placeholder — records intent, performs no dispatch. */
+/** Fulfilment handoff placeholder: records intent, performs no dispatch. */
 export function requestFulfilmentHandoff(order) {
   return {
     accepted: false,

@@ -3,7 +3,7 @@
    This file is kept as reference only. Current repo pages do not
    link this stylesheet directly.
 
-   MASTERY METHOD — SUBSECTION VARIANT
+   MASTERY METHOD, SUBSECTION VARIANT
    ================================================================
    Version: 1.0
    Status: LOCKED
@@ -30,7 +30,7 @@ body[data-section="mastery-method"] {
   /* ── Surface Temperature ── */
   /* MM uses the same cream base as TPA but with slightly
      warmer surface alternation for a softer feel */
-  --color-bg:           #FAF8F5;    /* inherited — same as TPA */
+  --color-bg:           #FAF8F5;    /* inherited, same as TPA */
   --color-bg-alt:       #F4EDE4;    /* slightly warmer than TPA default */
   --color-surface:      #FFFFFF;    /* inherited */
   --color-surface-alt:  #FBF7F2;   /* warmer off-white for alternating sections */
@@ -38,7 +38,7 @@ body[data-section="mastery-method"] {
   /* ── Accent Weighting ── */
   /* MM uses TPA rust as primary accent but at slightly
      reduced saturation for a calmer CTA feel */
-  --color-accent:       #C45B28;    /* same rust — ecosystem DNA */
+  --color-accent:       #C45B28;    /* same rust, ecosystem DNA */
   --color-accent-deep:  #9A4620;    /* inherited */
   --color-accent-light: #D4916F;    /* inherited */
   --color-accent-wash:  #FAF0EB;    /* inherited */
@@ -57,7 +57,7 @@ body[data-section="mastery-method"] {
   /* ── Pillar Colour Mapping ──
      These map directly to the locked Pressure Node logo colours.
      Used for pillar cards, progress tracking, and offer tier accents. */
-  --mm-pillar-thinking:       #C45B28;  /* rust — the anchor */
+  --mm-pillar-thinking:       #C45B28;  /* rust, the anchor */
   --mm-pillar-thinking-wash:  #FAF0EB;
   --mm-pillar-communication:  #4A9B8E;  /* teal */
   --mm-pillar-communication-wash: #EBF5F3;
@@ -153,7 +153,7 @@ body[data-section="mastery-method"] .card:hover {
    ══════════════════════════════════════════════════════════════ */
 
 /* MM CTA blocks and footer inherit the dark surface from foundation
-   but add a subtle warm radial glow — the "rust ember" effect */
+   but add a subtle warm radial glow, the "rust ember" effect */
 
 body[data-section="mastery-method"] .section-dark::before {
   content: '';
@@ -208,7 +208,7 @@ body[data-section="mastery-method"] .page-hero::before {
    3. Add data-section="mastery-method" to <body>
    4. Use foundation class names (.btn-primary, .card, .section, etc.)
    5. Use MM-specific classes (.pillar-thinking, .bg-learning, etc.)
-   6. The nav and footer are inherited — only content changes per page
+   6. The nav and footer are inherited, only content changes per page
    
    MIGRATION PATH FOR EXISTING INLINE PAGES:
    

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — Mastery Method Portal</title>
+<title>Dashboard | Mastery Method Portal</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="/assets/logos/TPA_House_Favicon.svg">
 <style>
@@ -151,7 +151,7 @@
 <div class="stats-row" role="region" aria-label="Your portal activity summary">
   <div class="stat-card">
     <div class="stat-label">Program week</div>
-    <div class="stat-value" id="stat-week">—</div>
+    <div class="stat-value" id="stat-week"></div>
     <div class="stat-note" id="stat-week-note">Since first access</div>
   </div>
   <div class="stat-card">
@@ -161,8 +161,8 @@
   </div>
   <div class="stat-card">
     <div class="stat-label">Last activity</div>
-    <div class="stat-value" id="stat-last" style="font-size:1rem;padding-top:4px">—</div>
-    <div class="stat-note" id="stat-last-note">Not yet recorded</div>
+    <div class="stat-value" id="stat-last" style="font-size:1rem;padding-top:4px">None yet</div>
+    <div class="stat-note" id="stat-last-note">Resources you have opened</div>
   </div>
 </div>
 
@@ -250,7 +250,7 @@
       <div class="info-row"><span class="info-row-label">Portal status</span><span class="info-row-val" style="color:var(--teal-deep)">Active</span></div>
           <div class="info-row"><span class="info-row-label">Four Pillars</span><span class="info-row-val">All four</span></div>
       <div class="info-highlight">
-        <p class="info-highlight-text"><strong>Teaching Blueprint</strong> — your personalised support map is in the library. Review it before each session week.</p>
+        <p class="info-highlight-text">Your <strong>Teaching Blueprint</strong> is in the library. Review it before each session week.</p>
       </div>
     </div>
 
@@ -260,7 +260,7 @@
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
       </div>
       <div class="blueprint-title">Teaching Blueprint</div>
-      <p class="blueprint-desc">Your family's personalised teaching map — updated by Kirsty each month as your child progresses.</p>
+      <p class="blueprint-desc">Your family's personalised teaching map, updated by Kirsty each month as your child progresses.</p>
       <a href="/mastery-method/portal/module/?id=blueprint" class="blueprint-btn" aria-label="Open Teaching Blueprint">
         Open blueprint
         <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -272,15 +272,13 @@
 
 <script>
 /*
- * DASHBOARD DATA — derived from localStorage only.
- * No stats are hardcoded or fabricated. All values reflect actual recorded
- * user activity within this browser session/storage.
+ * Activity is recorded in localStorage on this device.
  *
  * localStorage keys used:
- *   mm_portal_access   — access flag ('granted')
- *   mm_portal_joined   — timestamp (ms) of first portal access
- *   mm_portal_progress — JSON object: { resourceId: { pillar, viewed: bool } }
- *   mm_portal_last     — string: last resource title + pillar accessed
+ *   mm_portal_access: access flag ('granted')
+ *   mm_portal_joined: timestamp (ms) of first portal access
+ *   mm_portal_progress: JSON object: { resourceId: { pillar, viewed: bool } }
+ *   mm_portal_last: string: last resource title + pillar accessed
  */
 function initDashboard(){
   // Record first portal access if not already set
@@ -340,8 +338,8 @@ function initDashboard(){
     document.getElementById('stat-last').textContent = lastTitle;
     document.getElementById('stat-last-note').textContent = lastPillar ? lastPillar+' pillar' : 'Recently viewed';
   } else {
-    document.getElementById('stat-last').textContent = '—';
-    document.getElementById('stat-last-note').textContent = 'Nothing viewed yet';
+    document.getElementById('stat-last').textContent = 'None yet';
+    document.getElementById('stat-last-note').textContent = 'Resources you have opened';
   }
 
   // Continue card
@@ -351,7 +349,7 @@ function initDashboard(){
     document.getElementById('continue-btn').textContent = 'Continue';
     document.getElementById('continue-btn').innerHTML += ' <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
   } else {
-    // Zero state — direct new families to start with the Teaching Blueprint
+    // Zero state: direct new families to start with the Teaching Blueprint
     document.getElementById('continue-title').textContent = 'Start here: your Teaching Blueprint';
   document.getElementById('continue-desc').textContent = 'Kirsty recommends reading your Teaching Blueprint first. It maps where your child currently sits across The Four Pillars and tells you exactly where to focus your home support this month.';
     document.getElementById('continue-btn').textContent = 'Open Teaching Blueprint';

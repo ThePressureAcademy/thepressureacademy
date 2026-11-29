@@ -3,7 +3,7 @@
    This file is kept as reference only. Current repo pages do not
    link this stylesheet directly.
 
-   THE PRESSURE ACADEMY — FOUNDATION DESIGN TOKENS
+   THE PRESSURE ACADEMY: FOUNDATION DESIGN TOKENS
    ================================================================
    Version: 1.0
    Status: LOCKED ARCHITECTURE
@@ -24,7 +24,7 @@
 :root {
 
   /* ══════════════════════════════════════
-     COLOR TOKENS — NEUTRAL FOUNDATION
+     COLOR TOKENS: NEUTRAL FOUNDATION
      ══════════════════════════════════════ */
   --color-bg:             #FAF8F5;
   --color-bg-alt:         #F2EDE6;
