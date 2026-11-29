@@ -39,8 +39,10 @@
     <link rel="stylesheet" href="/assets/css/tpa-house-v1.css" />
     <link rel="stylesheet" href="/assets/css/tpa-shop-train-v1.css" />
     <link rel="stylesheet" href="/assets/css/tpa-customer-paths-v1.css" />
+    <link rel="stylesheet" href="/assets/css/tpa-flow-v1.css" />
+    <link rel="stylesheet" href="/assets/css/tpa-flow-training-v1.css" />
   </head>
-  <body>
+  <body class="training-flow">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
@@ -81,7 +83,7 @@
     <main id="main-content" tabindex="-1">
       <section class="pixley-poster seminar-board">
         <div class="container pixley-poster-grid">
-          <div>
+          <div class="seminar-intro">
             <p class="kicker">Grappling in Brisbane</p>
             <h1>Academy<br /><span>seminars.</span></h1>
             <p class="lead">Michael Pixley is teaching Wrestling for Jiu Jitsu and Front Headlock in Brisbane in March 2027. Choose either seminar, both seminars or a 90-minute semi-private for your group. Exact dates and times are still to be confirmed.</p>
@@ -90,17 +92,27 @@
               <a class="text-link" href="/seminars/michael-pixley-march-2027/#session-options">Compare Pixley sessions</a>
             </div>
           </div>
-          <aside class="pixley-edition seminar-ticket" data-house-watermark>
+          <figure class="seminar-portrait">
+            <img src="/assets/media/pixley-seminar-portrait-v1.webp" width="930" height="1536" alt="Michael Pixley" fetchpriority="high" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="seminar-programme" aria-labelledby="programme-title">
+        <div class="seminar-programme-sheet container" data-house-watermark>
+          <header>
             <p class="kicker">March 2027 seminars</p>
-            <h2>Michael Pixley</h2>
+            <h2 id="programme-title">Michael Pixley</h2>
             <p>Brisbane, Queensland, Australia</p>
+          </header>
+          <div>
             <dl class="ticket-facts">
               <div><dt>Seminar admission per person</dt><dd>A$150 for one seminar · A$300 for both</dd></div>
               <div><dt>Public session capacity</dt><dd>20 people per seminar</dd></div>
               <div><dt>Semi-private</dt><dd>AUD $1,000 per group · Up to six people</dd></div>
             </dl>
             <a class="text-link" href="/seminars/michael-pixley-march-2027/#session-options">See session options and optional kit</a>
-          </aside>
+          </div>
         </div>
       </section>
 

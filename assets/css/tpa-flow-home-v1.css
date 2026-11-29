@@ -1,0 +1,124 @@
+.academy-home {
+  --home-sweep: clamp(2.5rem, 6vw, 6.25rem);
+  --home-linen: #ece7da;
+}
+
+/* A shallow, tilted field behind the unaltered cutout keeps the print legible. */
+.house-opening-layout { padding-block: clamp(2.5rem, 5vw, 5.6rem) clamp(2.25rem, 4.6vw, 4.8rem); }
+.house-opening-title span { padding-inline-start: .16em; }
+.garment-stage { position: relative; isolation: isolate; height: clamp(22rem, 34vw, 34rem); }
+.garment-stage::before, .garment-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.garment-stage::before {
+  inset: 12% 2% 4% 2%;
+  border-radius: 70% 30% 62% 38% / 68% 43% 57% 32%;
+  background: rgb(217 191 157 / .48);
+}
+.garment-stage::after {
+  inset: 18% 5% 0 -1%;
+  border-radius: 72% 28% 68% 32% / 72% 35% 65% 28%;
+  border-inline-start: 1px solid #ba9579;
+  border-block-end: 1px solid #ba9579;
+}
+.garment-caption { border: 0; margin-top: 1rem; padding: 0; }
+.garment-choices {
+  gap: 0;
+  padding: .15rem;
+  background: #e7e4d9;
+  border-radius: 2rem;
+}
+.garment-choices label { border-radius: inherit; padding-inline: .85rem; }
+#opening-tee:checked ~ .garment-caption [for="opening-tee"],
+#opening-hoodie:checked ~ .garment-caption [for="opening-hoodie"] {
+  color: #fff8ed;
+  background: #292d24;
+  text-decoration: none;
+}
+.opening-shop, .academy-mat .mat-book { border-radius: 2rem; padding-inline: 1.35rem; }
+
+/* The seminar photograph forms a dark sweep between two paper surfaces. */
+.academy-mat .mat-photograph {
+  border-radius: 73% 0 68% 0 / var(--home-sweep) 0 var(--home-sweep) 0;
+}
+.academy-mat .mat-copy { padding-block: clamp(5rem, 8vw, 9rem) clamp(3.3rem, 6vw, 6.7rem); }
+.academy-mat .mat-paths { padding-block: clamp(2.6rem, 4.8vw, 5rem) clamp(2.4rem, 4.2vw, 4.5rem); }
+@media (min-width: 900px) {
+  .mat-path:nth-child(2) { padding-block-start: 1.25rem; }
+  .mat-path:nth-child(3) { padding-block-start: 2.5rem; }
+}
+
+/* Give the parent mark and its family a single open spread. */
+.house-family {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(3rem, 6vw, 6.5rem);
+}
+.house-family::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-start-end-radius: 68% var(--home-sweep);
+  background: var(--home-linen);
+  pointer-events: none;
+}
+.house-family-intro { border: 0; padding: 0; }
+.house-marks { gap: 1.25rem 2rem; }
+@media (min-width: 900px) {
+  #ecosystem {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+    grid-template-areas: 'intro marks' 'lab marks' 'signup marks';
+    align-content: center;
+    align-items: start;
+    column-gap: clamp(2.5rem, 5vw, 5.7rem);
+  }
+  .house-family-intro { grid-area: intro; align-items: flex-start; gap: .65rem; }
+  .house-family-intro > img { width: 3.5rem; }
+  .house-family-intro h2 { max-width: 14ch; }
+  .house-family-intro p { max-width: 30ch; }
+  .house-lab { grid-area: lab; margin-top: 1.6rem; }
+  .house-text-choice { grid-area: signup; margin-bottom: 0; }
+  .house-marks { grid-area: marks; grid-template-columns: 1fr 1fr; row-gap: 1.75rem; margin: 0; }
+  .house-sign { flex-flow: row; align-items: center; }
+  .house-marks li:nth-child(even) { translate: 0 1rem; }
+}
+.academy-home .house-enquiry {
+  position: relative;
+  isolation: isolate;
+  background: var(--home-linen);
+  padding-top: calc(var(--home-sweep) * .55);
+}
+.academy-home .house-enquiry::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-start-start-radius: 72% var(--home-sweep);
+  background: var(--house-ink);
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .house-opening-layout { padding-block: 1.65rem 2.25rem; }
+  .house-opening-title span { padding-inline-start: .12em; }
+  .garment-stage { height: clamp(13.5rem, 65vw, 22rem); }
+  .garment-caption { margin-top: .7rem; }
+  .garment-choices label { padding-inline: .65rem; }
+  .house-marks { gap: 1.1rem .85rem; }
+}
+@media (max-width: 680px) {
+  .academy-mat .mat-copy {
+    padding-block: clamp(9.25rem, 40vw, 13rem) calc(var(--home-sweep) + 1.25rem);
+  }
+  .academy-mat .mat-paths { gap: .95rem; padding-block: 2rem; }
+  .house-family { padding-block: 2.5rem 2.25rem; }
+}
+@media (forced-colors: active) {
+  .garment-stage::before, .garment-stage::after { display: none; }
+  #opening-tee:checked ~ .garment-caption [for="opening-tee"],
+  #opening-hoodie:checked ~ .garment-caption [for="opening-hoodie"] { outline: 2px solid Highlight; }
+}

@@ -1,0 +1,112 @@
+/* Shared Academy chrome. The shaping stays on surfaces, outside reading and input areas. */
+:root {
+  --flow-ink: #1c211a;
+  --flow-paper: #f5f2e9;
+  --flow-turn: clamp(2.25rem, 7vw, 6rem);
+  --flow-field: .85rem;
+  --flow-button: 2rem;
+}
+
+@media screen {
+  .site-header:has(> .header-inner) {
+    --nav-width: min(82rem, calc(100% - clamp(.8rem, 3.2vw, 3rem)));
+    padding-block: .4rem;
+    background: var(--flow-header-ground, #1a1e19);
+    border: 0;
+    backdrop-filter: none;
+  }
+  .academy-home, body:has(.shop-showcase, .apparel-showcase, .toa-story, .pt-editorial) {
+    --flow-header-ground: var(--flow-paper);
+  }
+  .academy-secondary:has(.aux-hero), .text-updates { --flow-header-ground: #eeede4; }
+  .site-header > .header-inner {
+    width: var(--nav-width);
+    min-height: 3.65rem;
+    padding: .28rem clamp(.65rem, 1.6vw, 1.55rem);
+    background: var(--flow-ink);
+    border: 1px solid #42473c;
+    border-radius: 3rem;
+    box-shadow: 0 2px 8px #11170f15;
+  }
+  .site-header .nav-links a, .site-header .mobile-nav a,
+  .site-header .cart-button { border-radius: var(--flow-button); }
+  .site-header .menu-button {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    align-items: center;
+    border-radius: 50%;
+  }
+  .site-header .menu-button span { inline-size: 1.35rem; flex: none; }
+  .site-header > .mobile-nav {
+    width: var(--nav-width);
+    margin: .3rem auto 0;
+    border: 1px solid #42473c;
+    border-radius: 1.3rem 1.3rem 2.3rem 1.3rem;
+    background: var(--flow-ink);
+  }
+  .site-header .header-actions { flex-shrink: 0; }
+  .btn, .btn-ghost, .site-header .header-preorder,
+  .capture-form button[type="submit"] { border-radius: var(--flow-button); }
+  .capture-form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+    border-radius: var(--flow-field);
+  }
+
+  .site-footer:has(> .footer-grid) {
+    position: relative;
+    isolation: isolate;
+    margin-block-start: 0;
+    padding-block-start: clamp(.8rem, 2vw, 1.8rem);
+    border: 0;
+    background: #1c211a;
+    border-start-start-radius: 40% clamp(1.4rem, 3vw, 3.2rem);
+  }
+  .site-footer > .footer-grid { position: relative; row-gap: 1.65rem; }
+  .site-footer .footer-micro { border-color: #41463b; }
+
+  /* The paper curls into the enquiries and policy sections. */
+  :is(.contact, .privacy) .aux-hero, .text-updates .sms-signup-section {
+    border: 0;
+    border-end-end-radius: 47% var(--flow-turn);
+  }
+  :is(.contact, .privacy) .aux-hero {
+    padding-block-end: calc(clamp(2.6rem, 6.3vw, 5.4rem) + 1rem);
+    background: radial-gradient(ellipse at 76% 24%, #faf6ec 8%, transparent 68%), #eeede4;
+  }
+  .contact .section-tight { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .contact .section-tight .panel {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .contact .section-tight .grid-2 { align-items: start; gap: clamp(2.4rem, 7vw, 6rem); }
+  .contact .capture-form {
+    background: #1c211b;
+    padding: clamp(1.15rem, 3vw, 2.7rem);
+    border-radius: var(--flow-turn) 1.25rem 2.4rem 1.25rem;
+    border-start-start-radius: clamp(1.7rem, 5vw, 4.2rem);
+  }
+  .contact .request-links a { border-color: #3c4137; }
+  .text-updates .sms-layout { padding-block-end: clamp(3.2rem, 7vw, 6rem); }
+  .sms-signup-section .sms-form :is(input[type="tel"], select), #sms-topic-picker {
+    border-radius: var(--flow-field);
+  }
+  .privacy .policy-content { min-width: 0; }
+}
+
+@media screen and (max-width: 580px) {
+  .site-header > .header-inner { min-height: 3.25rem; gap: .35rem; padding-inline: .45rem; }
+  .site-header .header-actions { gap: .35rem; }
+  .site-header .brand-copy strong { line-height: 1.1; }
+  .site-footer > .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+    padding-block-start: 2.2rem;
+  }
+  .site-footer > .footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (forced-colors: active) {
+  .site-header > .header-inner, .site-header > .mobile-nav { border-color: CanvasText; }
+}

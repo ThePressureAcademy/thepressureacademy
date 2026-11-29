@@ -1,0 +1,112 @@
+/* Family learning keeps its warm paper and quieter teal accent. */
+@media screen {
+  .mm-nav-action, .mm-home-actions a.btn-p {
+    border-radius: 1.4rem;
+  }
+  .mm-menu-items { border-radius: 1.15rem; }
+
+  /* Give the photograph and the wordmark different spaces along the same arc. */
+  .mm-home-hero, .page-hero.mm-intro, .teacher-heading {
+    position: relative;
+    isolation: isolate;
+  }
+  .mm-home-hero::before, .page-hero.mm-intro::before, .teacher-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 104% -25%, transparent 0 48%, rgb(50 100 91 / .15) 48.1% 48.3%, transparent 48.4% 51%, rgb(50 100 91 / .07) 51.1% 51.3%, transparent 51.4%);
+  }
+  .mm-home-photo { border-radius: 43% 8% 31% 8% / 43% 10% 32% 12%; }
+  .mm-home-photo::after { top: 5%; right: 2%; }
+  .founder-photo { border-radius: 38% 8% 35% 8% / 26% 8% 27% 8%; }
+  .page-hero.mm-intro::before { inset-inline-start: 42%; }
+  .mm-intro::after { opacity: .22; }
+  .mm-parents-hero .hero-quote-card {
+    border: none;
+    border-radius: 2.7rem .9rem 3rem .9rem;
+    background: #e8eee5;
+    box-shadow: none;
+  }
+
+  /* Carry visitors over broad, shallow edges between full-width chapters. */
+  .home-example {
+    background: #e9eee5;
+    border: 0;
+    border-radius: 63% 0 54% 0 / clamp(1.35rem, 4vw, 3.5rem) 0 clamp(1rem, 3vw, 3rem) 0;
+  }
+  .home-spread dl > div {
+    border-bottom: 0;
+    border-inline-start: 2px solid #b5c7b8;
+    padding: .15rem 0 .6rem 1rem;
+  }
+  .home-spread dl > div:last-child { border-inline-start-color: #7f9c88; }
+  #mm-main > :is(.origin, .overview, .library-intro, .contrast, .pillar-section:nth-child(odd)) {
+    border-start-start-radius: 54% clamp(1.4rem, 3.8vw, 3.8rem);
+  }
+  #mm-main > :is(.page-cta, .final-cta) {
+    border-start-end-radius: 66% clamp(1.5rem, 4.5vw, 4.7rem);
+  }
+
+  /* Information sits on the page; colour stays with each pillar's own icon. */
+  :is(.method-principles, .cat-grid, .involvement-grid, .assess-grid, .concerns-grid)
+    > :is(.method-card, .cat-card, .inv-card, .assess-card, .concern-card) {
+    border: 0;
+    border-radius: 0;
+    border-block-start: 1px solid var(--mm-line);
+    box-shadow: none;
+    background: transparent;
+    padding-inline: .25rem;
+    transform: none;
+  }
+  .method-card::before, .cat-card::after, .assess-card::before { display: none; }
+  .tier-card, .offer-card, .book-form-card, .gate-card {
+    border-radius: 2rem .85rem 2rem .85rem;
+    box-shadow: none;
+  }
+  .offer-card::before, .tier-card::before { display: none; }
+  .offer-card { border: 1px solid var(--mm-line); }
+  .tier-card.featured { box-shadow: none; }
+  .offer-card:nth-child(even) { border-radius: .85rem 2rem .85rem 2rem; }
+
+  /* Keep the reading and editing surfaces open, with conventional field shapes. */
+  .scorecard .question {
+    background: transparent;
+    box-shadow: none;
+    padding-inline: 0;
+    border-radius: 0;
+    border-top: 1px solid var(--mm-line);
+  }
+  .scorecard .choice { border-radius: 1.25rem; background-color: #fffdf8; }
+  .scorecard .choice.selected { background-color: var(--rust-wash); }
+  .scorecard .choice:disabled { cursor: default; }
+  .teacher-main form > fieldset {
+    border: 0;
+    border-block-start: 1px solid #aebab0;
+    border-radius: 0;
+    padding-inline: 0;
+    background: transparent;
+  }
+  .teacher-message, .mm-invite-panel { border-radius: .8rem 2rem .8rem .8rem; }
+  .teacher-main :is(button, .teacher-subjects label), .mm-invite-actions button,
+  .book-form-card .btn-submit { border-radius: 1.4rem; }
+  .teacher-field :is(input[type="text"], select, textarea),
+  .book-form-card .field :is(input, select, textarea) { border-radius: .65rem; }
+
+  .mm-member :is(.stat-card, .account-section, .timeline-card, .pillars-card, .quick-actions) {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    border-block-start: 1px solid var(--mm-line);
+  }
+  .mm-member :is(.continue-card, .pillar-card, .ring-card, .contact-card, .resource-card, .module-complete-bar) {
+    border-radius: 1.7rem .75rem 1.7rem .75rem;
+    box-shadow: none;
+  }
+}
+@media screen and (max-width: 650px) {
+  .mm-home-hero::before { inset-block-start: 50%; }
+  .page-hero.mm-intro::before { inset: 0 0 auto auto; width: 38%; height: 5rem; }
+  .mm-home-photo { border-radius: 24% 4% 25% 5% / 45% 10% 42% 8%; }
+}
