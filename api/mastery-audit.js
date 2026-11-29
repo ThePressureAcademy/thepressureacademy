@@ -75,6 +75,14 @@ function readInvite(key, token, now) {
   return { ref, yearLevel: year === 'x' ? '' : year, expiresAt: new Date(Number(expiry) * 1000).toISOString() };
 }
 
+function invitation(key, ref, year, expiry) {
+  return {
+    auditRef: ref,
+    invitePath: '/mastery-method/teacher-input/#invite=' + makeInvite(key, ref, year, expiry),
+    expiresAt: new Date(expiry * 1000).toISOString(),
+  };
+}
+
 async function teacherData(input, ref) {
   if (typeof input.responseId !== 'string' || !UUID.test(input.responseId)) throw new InputError('Reload the invitation and try again.');
   if (!['prep', '1', '2', '3', '4', '5', '6'].includes(input.yearLevel)) throw new InputError('Choose the year level.');
@@ -134,19 +142,28 @@ module.exports = async function masteryAudit(req, res) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new InputError('Missing form data.');
     if (Buffer.byteLength(JSON.stringify(input)) > 40000) throw new InputError('The form is too long.', 413);
     const secret = process.env.MM_TEACHER_INVITE_SECRET || process.env.SESSION_SECRET;
+    if (!secret && input.action === 'scorecard') {
+      // The public scorecard can still use its ordinary intake when invitations are offline.
+      return res.status(503).json({ code: 'ordinary-intake' });
+    }
     if (!secret) throw new Error('Invitation service unavailable');
     // A purpose-specific key keeps teacher invitations independent of portal session signatures.
     const key = createHmac('sha256', secret).update('mastery-method/teacher-input/v1').digest();
     const now = Math.floor(Date.now() / 1000);
-    if (input.action === 'parent') {
+    const receiptKey = createHmac('sha256', key).update('after-results/parent-receipt/v1').digest();
+    if (input.action === 'parent' || input.action === 'scorecard') {
       const data = parentData(input, key);
       const expiry = now + INVITE_LIFETIME;
-      const token = makeInvite(key, data.audit_ref, data.child_year, expiry);
+      if (input.action === 'scorecard') data.teacher_input_requested = 'Not requested at submission';
       await deliver(data, 'scorecard');
-      return res.status(200).json({
-        auditRef: data.audit_ref, invitePath: '/mastery-method/teacher-input/#invite=' + token,
-        expiresAt: new Date(expiry * 1000).toISOString(),
-      });
+      if (input.action === 'scorecard') {
+        return res.status(200).json({ received: true, receipt: makeInvite(receiptKey, data.audit_ref, data.child_year, expiry) });
+      }
+      return res.status(200).json(invitation(key, data.audit_ref, data.child_year, expiry));
+    }
+    if (input.action === 'invite') {
+      const { ref, yearLevel, expiresAt } = readInvite(receiptKey, input.receipt, now);
+      return res.status(200).json(invitation(key, ref, yearLevel, Date.parse(expiresAt) / 1000));
     }
     if (input.action !== 'check' && input.action !== 'teacher') throw new InputError('Unknown form action.');
     const { ref, yearLevel, expiresAt } = readInvite(key, input.token, now);

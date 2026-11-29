@@ -48,12 +48,17 @@ export function initMatDesigner({ clubEditor = false } = {}) {
 
   const sharedCode = new URL(location.href).searchParams.get('plan');
   const sharedLayout = sharedCode ? decodeLayout(sharedCode) : null;
-  let layout = sharedLayout || createLayout(5, 4, 'checker');
+  const saveKey = 'pressure-academy.saved-tatami.v1';
+  let savedLayout = null;
+  if (!clubEditor) {
+    try { savedLayout = decodeLayout(localStorage.getItem(saveKey) || ''); } catch { /* Storage can be unavailable. */ }
+  }
+  let layout = sharedLayout || (!sharedCode && savedLayout) || createLayout(5, 4, 'checker');
   let selectedColour = 'Rust Orange';
   let tool = 'paint';
   let orientation = 'h';
   let pattern = 'checker';
-  let custom = Boolean(sharedLayout);
+  let custom = Boolean(sharedLayout || (!sharedCode && savedLayout));
   let appliedColours = ['Night Grey', 'Rust Orange'];
   let zoomed = false;
   let showCursor = false;
@@ -136,10 +141,49 @@ export function initMatDesigner({ clubEditor = false } = {}) {
     }
   }
 
+  const quick = clubEditor ? null : document.getElementById('quick-floor');
+  const quickColour = document.getElementById('quick-floor-colour');
+  const quickStatus = document.getElementById('quick-floor-note');
+  const quickSvg = document.createElementNS(svgNS, 'svg');
+  if (quick) {
+    quick.querySelector('.quick-floor-preview').append(quickSvg);
+    for (const colour of tatamiMat.colours) quickColour.add(new Option(colour, colour));
+    quickColour.addEventListener('change', () => {
+      const first = layout.mats[0];
+      if (!first) return;
+      selectedColour = quickColour.value;
+      tool = 'paint';
+      const result = editLayout(layout, first.x, first.y, tool, selectedColour);
+      if (result.changed) replace(result.layout, pattern, true, result.message);
+      choiceState();
+      quickStatus.textContent = 'First mat: ' + selectedColour + '. Your full editor has the same layout.';
+    });
+    quick.hidden = false;
+  }
+  function drawQuickFloor() {
+    if (!quick) return;
+    document.getElementById('quick-floor-size').textContent = layout.widthM + ' × ' + layout.lengthM + ' m';
+    quickSvg.setAttribute('viewBox', '0 0 ' + layout.widthM + ' ' + layout.lengthM);
+    quickSvg.replaceChildren();
+    function rectangle(x, y, width, height, fill, first = false) {
+      const r = document.createElementNS(svgNS, 'rect');
+      for (const [key, value] of Object.entries({x, y, width, height, fill, stroke: first ? '#ffe6a0' : '#d7d9c9', 'stroke-width': first ? '.13' : '.035'})) {
+        r.setAttribute(key, String(value));
+      }
+      quickSvg.append(r);
+    }
+    layout.blocked.forEach(cell => rectangle(cell.x, cell.y, 1, 1, '#ab9b84'));
+    layout.mats.forEach((mat, i) => rectangle(mat.x, mat.y, mat.orientation === 'h' ? 2 : 1, mat.orientation === 'h' ? 1 : 2, inks[mat.colour], i === 0));
+    quickColour.disabled = layout.mats.length === 0;
+    if (layout.mats.length) quickColour.value = layout.mats[0].colour;
+    quickStatus.textContent = layout.mats.length ? 'The outline marks the first mat.' : 'This floor is empty. Place a mat in the full editor.';
+  }
+
   function redraw(eventName) {
     x = Math.min(x, layout.cols - 1);
     y = Math.min(y, layout.rows - 1);
     renderFloor(svg, layout);
+    drawQuickFloor();
     sizeBoard();
     reportCell(showCursor);
     reportPlan(eventName);
@@ -285,6 +329,26 @@ export function initMatDesigner({ clubEditor = false } = {}) {
       status.textContent = 'Select and copy this plan link.';
     }
   });
+  const save = get('save');
+  const forget = get('forget');
+  save.hidden = clubEditor;
+  forget.hidden = clubEditor || !savedLayout;
+  save.addEventListener('click', () => {
+    try {
+      localStorage.setItem(saveKey, encodeLayout(layout));
+      forget.hidden = false;
+      status.textContent = 'Floor saved on this device. Return to this page to open it.';
+    } catch { status.textContent = 'Device storage is unavailable. Use Copy plan link to keep this floor.'; }
+  });
+  forget.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(saveKey);
+      forget.hidden = true;
+      status.textContent = 'Saved copy removed. You can still edit the floor on screen.';
+      save.focus();
+    } catch { status.textContent = 'Device storage is unavailable.'; }
+  });
+  if (!sharedCode && savedLayout) status.textContent = 'Your saved floor is open.';
   if (clubEditor) {
     get('use').textContent = 'Attach this floor to my academy quote';
     get('use').addEventListener('click', () => parent.postMessage({ action: 'academy-floor-apply', code: encodeLayout(layout) }, location.origin));

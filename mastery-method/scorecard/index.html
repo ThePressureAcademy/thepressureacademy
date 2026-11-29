@@ -173,7 +173,7 @@
   <!-- HEADER -->
   <div class="sc-header">
     <h1>The <em>Clarity</em> Scorecard</h1>
-    <p>Answer 16 quick questions designed for parents of Year 2-3 children who are bright, capable, and not always consistent on the page.</p>
+    <p>Think about recent homework in Year 2 or 3. Your answers can help you choose one skill to practise at home.</p>
     <div class="sc-meta">
       <span><span class="sc-dot"></span> Takes 3 minutes</span>
       <span><span class="sc-dot"></span> 100% free</span>
@@ -229,7 +229,7 @@
           <input type="checkbox" id="teacher-opt-in" aria-describedby="teacher-opt-help">
           <span>Include my child’s teacher in this audit</span>
         </label>
-        <p id="teacher-opt-help">Optional. You’ll get a private link to send to your teacher. They can add classroom observations for Kirsty. The link contains no names or email addresses. Your answers and scores stay private from the teacher.</p>
+        <p id="teacher-opt-help">Optional. Prepare a link now or decide after seeing your results. Your teacher can send homework notes to Kirsty’s team. They cannot see your scorecard answers.</p>
         <button type="submit" id="scorecard-submit">See my results</button>
       </form>
       <div class="email-privacy">We'll never spam you. Your email is used only to send your results and a short follow-up series about The Mastery Method Framework.</div>
@@ -279,9 +279,15 @@
 
     <div id="audit-save-status" role="status"></div>
     <div class="sc-submit-error" role="alert" id="scSubmitError"><p id="audit-error-message"></p><button type="button" id="retry-audit">Try again</button></div>
+    <section id="teacher-offer" class="mm-invite-panel" aria-labelledby="teacher-offer-title" hidden>
+      <h3 id="teacher-offer-title">Add the classroom view</h3>
+      <p>You can send your child’s teacher a private link. They confirm the year level and subject, describe the homework and suggest one next step. Kirsty’s team receives their notes. The teacher cannot read your scorecard answers or results.</p>
+      <button type="button" id="create-teacher-link">Create my teacher invitation</button>
+      <p role="status" id="teacher-offer-status"></p>
+    </section>
     <section id="teacher-invite" class="mm-invite-panel" aria-labelledby="teacher-invite-title" hidden>
       <h3 id="teacher-invite-title">Invite your child’s teacher</h3>
-      <p>Save the link before you close this page. Send it directly to your child’s teacher. Anyone with the link can submit observations for this audit.</p>
+      <p>Copy the link before you close this page. Send it directly to your child’s teacher and keep it private. They can submit a homework task, classroom observations and a suggested next step to Kirsty’s team. Your scorecard answers and results stay private.</p>
       <label for="teacher-link">Private teacher link</label>
       <input type="url" id="teacher-link" readonly spellcheck="false" autocomplete="off">
       <div class="mm-invite-actions">
@@ -294,7 +300,7 @@
 
     <div class="results-cta">
       <h3>Want to understand this <em>in depth</em>?</h3>
-      <p>The Clarity Scorecard gives you a snapshot. A full Mastery Assessment with Kirsty identifies the exact patterns, the root causes, and produces your family's first Teaching Blueprint.</p>
+      <p>The scorecard reflects your observations. A Mastery Assessment lets Kirsty look more closely at a task and prepare your family’s first Teaching Blueprint.</p>
       <p>The first step is a free Learning Support Call.</p>
       <div class="results-cta-trust">
         <div class="results-cta-avatar"><img src="/assets/Kirsty-portrait.jpg" alt="Kirsty" loading="lazy"></div>
@@ -422,10 +428,7 @@
       div.className = 'step';
       div.id = 'step-q-'+i;
 
-      var pillarClass = q.pillar;
-      var pillarHeader = '<div class="pillar-header '+pillarClass+'"><div><div class="pillar-label">Pillar '+(getPillarNum(q.pillar))+' of 4</div><div class="pillar-name">'+q.pillarName+'</div></div></div>';
-
-      var questionHTML = '<div class="question"><div class="q-number">Question '+(i+1)+' of 16</div><h2 class="q-text" id="question-'+i+'" tabindex="-1">'+q.text+'</h2>';
+      var questionHTML = '<div class="question"><h2 class="q-text" id="question-'+i+'" tabindex="-1">'+q.text+'</h2>';
 
       if(q.type === 'slider'){
         questionHTML += '<div class="slider-wrap"><div class="slider-labels"><span>'+q.low+'</span><span>'+q.high+'</span></div><input type="range" aria-labelledby="question-'+i+'" min="1" max="10" value="5" id="slider-'+i+'" oninput="updateSlider('+i+')"><div class="slider-value" id="sliderVal-'+i+'">5</div></div>';
@@ -447,7 +450,8 @@
       }
       btnHTML += '</div>';
 
-      div.innerHTML = pillarHeader + questionHTML + btnHTML;
+      div.innerHTML = questionHTML + btnHTML;
+      if (q.type === 'choice') div.querySelector('.btn-next').disabled = true;
       container.appendChild(div);
     }
   }
@@ -462,6 +466,7 @@
     document.getElementById('step-start').classList.remove('active');
     document.getElementById('step-q-0').classList.add('active');
     document.getElementById('progressWrap').style.display = 'block';
+    document.querySelector('.scorecard').classList.add('sc-answering');
     updateProgress(0);
     document.getElementById('question-0').focus();
   };
@@ -478,7 +483,7 @@
     currentQ = n;
     updateProgress(n);
     document.getElementById('question-'+n).focus({ preventScroll: true });
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'instant'});
   };
 
   window.selectChoice = function(qIdx, choiceIdx, score){
@@ -490,6 +495,7 @@
       choices[i].setAttribute('aria-pressed', String(selected));
     }
     answers[qIdx] = score;
+    document.getElementById('nextBtn-'+qIdx).disabled = false;
   };
 
   window.updateSlider = function(qIdx){
@@ -505,10 +511,11 @@
       if(slider) answers[currentQ] = parseInt(slider.value);
     }
     document.getElementById('step-q-'+currentQ).classList.remove('active');
+    document.querySelector('.scorecard').classList.remove('sc-answering');
     document.getElementById('step-email').classList.add('active');
     document.getElementById('email-heading').focus({ preventScroll: true });
     document.getElementById('progressWrap').style.display = 'none';
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'instant'});
   };
 
   function updateProgress(n){
@@ -644,7 +651,7 @@
     formData.append('weakest_pillar', leadData.weakestPillar);
     formData.append('clarity_level', leadData.level);
 
-    var requestId;
+    var requestId = crypto.randomUUID();
     var retry = document.getElementById('retry-audit');
     var errorBox = document.getElementById('scSubmitError');
     var status = document.getElementById('audit-save-status');
@@ -656,16 +663,37 @@
       if (withTeacher) status.textContent = 'Preparing your private teacher link…';
       try {
         if (withTeacher) {
-          if (!requestId) requestId = crypto.randomUUID();
           var invitations = await import('/js/lib/mastery-teacher-invite.js');
           var invite = await invitations.requestTeacherInvite(formData, requestId);
           invitations.displayTeacherInvite(invite);
           status.textContent = 'Your teacher link is ready below.';
         } else {
-          var response = await fetch('https://formspree.io/f/xwvwkqqg', {
-            method: 'POST', body: formData, headers: { Accept: 'application/json' }
-          });
-          if (!response.ok) throw new Error('Submission failed');
+          var service = await import('/js/lib/mastery-teacher-invite.js');
+          var receipt = await service.saveParentScorecard(formData, requestId);
+          if (receipt) {
+            var offer = document.getElementById('teacher-offer');
+            var create = document.getElementById('create-teacher-link');
+            var feedback = document.getElementById('teacher-offer-status');
+            offer.hidden = false;
+            create.onclick = async function() {
+              create.disabled = true;
+              feedback.textContent = 'Preparing your invitation…';
+              try {
+                service.displayTeacherInvite(await service.inviteAfterResults(receipt));
+                offer.hidden = true;
+                document.getElementById('teacher-link').focus();
+              } catch {
+                feedback.textContent = 'Your scorecard is saved. We couldn’t prepare the link. Try again from this page.';
+                create.disabled = false;
+              }
+            };
+          } else {
+            var response = await fetch('https://formspree.io/f/xwvwkqqg', {
+              method: 'POST', body: formData, headers: { Accept: 'application/json' }
+            });
+            if (!response.ok) throw new Error('Submission failed');
+            status.textContent = 'Your scorecard was sent. Teacher invitations are currently unavailable.';
+          }
         }
         if (window.tpaTrack) window.tpaTrack(window.TPA_EVENTS.MM_SCORECARD_SUBMIT, {
           intent: 'scorecard-lead', source: 'clarity-scorecard',
@@ -683,7 +711,7 @@
     retry.addEventListener('click', saveAudit);
     saveAudit();
 
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'instant'});
   };
 
   //  INIT 

@@ -1,13 +1,33 @@
-/** The parent shares the private write-only link themselves. Keep it in this page's memory. */
-export async function requestTeacherInvite(formData, requestId) {
+/** Parent receipts and invitation links stay in memory until the family chooses to copy or share. */
+async function send(payload) {
   const response = await fetch('/api/mastery-audit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ action: 'parent', requestId, ...Object.fromEntries(formData) }),
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    cache: 'no-store', credentials: 'omit', body: JSON.stringify(payload),
   });
-  if (!response.ok) throw new Error('The parent audit could not be confirmed.');
+  const data = await response.json();
+  if (!response.ok) {
+    if (payload.action === 'scorecard' && response.status === 503 && data.code === 'ordinary-intake') return { ordinaryIntake: true };
+    throw new Error('The audit request could not be confirmed.');
+  }
+  return data;
+}
 
-  const { auditRef, invitePath, expiresAt } = await response.json();
+export async function saveParentScorecard(formData, requestId) {
+  const data = await send({ action: 'scorecard', requestId, ...Object.fromEntries(formData) });
+  if (data.ordinaryIntake) return null;
+  if (data.received !== true || typeof data.receipt !== 'string' || !data.receipt) throw new Error('The audit could not be confirmed.');
+  return data.receipt;
+}
+
+export async function requestTeacherInvite(formData, requestId) {
+  return readInvitation(await send({ action: 'parent', requestId, ...Object.fromEntries(formData) }));
+}
+
+export async function inviteAfterResults(receipt) {
+  return readInvitation(await send({ action: 'invite', receipt }));
+}
+
+function readInvitation({ auditRef, invitePath, expiresAt }) {
   const url = new URL(invitePath, location.origin);
   const expires = new Date(expiresAt);
   if (!auditRef || !Number.isFinite(expires.getTime()) || url.origin !== location.origin ||

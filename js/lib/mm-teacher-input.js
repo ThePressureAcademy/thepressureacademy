@@ -15,6 +15,9 @@ const noteFields = new Map();
 const responseId = crypto.randomUUID();
 
 function updatePrompts() {
+  document.getElementById("brief-year").textContent = year.value ? year.selectedOptions[0].textContent : "Confirm below";
+  const selectedSubjects = checks.filter(check => check.checked).map(check => check.parentElement.textContent.trim());
+  document.getElementById("brief-subject").textContent = selectedSubjects.join(", ") || "Choose the area that matches this homework";
   for (const check of checks) {
     const id = check.value;
     if (!noteFields.has(id)) {

@@ -178,3 +178,43 @@ test('failed delivery gives no confirmation and retries reuse the original audit
   assert.equal(reports[1].response_ref, sentOnFailure.response_ref);
   assert.equal(reports[1].audit_ref, auditRef);
 });
+
+test('a parent can invite the teacher after viewing results without duplicating the scorecard', async t => {
+  const { send, reports } = await setup(t);
+  const clock = t.mock.method(Date, 'now', () => Date.UTC(2026, 10, 25));
+  const saved = await send({ ...parent, action: 'scorecard' });
+  assert.equal(saved.status, 200);
+  assert.equal(saved.body.received, true);
+  assert.equal(reports.length, 1);
+  assert.equal(reports[0].teacher_input_requested, 'Not requested at submission');
+  assert.equal(saved.body.invitePath, undefined);
+  assert.equal((await send({ action: 'check', token: saved.body.receipt })).status, 400);
+  const issued = await send({ action: 'invite', receipt: saved.body.receipt });
+  assert.equal(issued.status, 200);
+  assert.equal(issued.body.auditRef, reports[0].audit_ref);
+  const token = new URLSearchParams(issued.body.invitePath.split('#')[1]).get('invite');
+  assert.equal((await send({ action: 'invite', receipt: token })).status, 400);
+  assert.equal((await send({ action: 'invite', receipt: saved.body.receipt })).body.invitePath, issued.body.invitePath);
+  assert.equal(reports.length, 1);
+  assert.equal((await send({ ...teacher, token })).status, 200);
+  assert.equal(reports[1].audit_ref, reports[0].audit_ref);
+  clock.mock.mockImplementation(() => Date.parse(issued.body.expiresAt));
+  assert.equal((await send({ action: 'invite', receipt: saved.body.receipt })).status, 410);
+});
+
+test('ordinary intake fallback happens before delivery when invitations are unavailable', async t => {
+  const { send, reports } = await setup(t);
+  const sessionSecret = process.env.SESSION_SECRET;
+  delete process.env.MM_TEACHER_INVITE_SECRET;
+  delete process.env.SESSION_SECRET;
+  t.after(() => {
+    if (sessionSecret !== undefined) process.env.SESSION_SECRET = sessionSecret;
+  });
+  const regular = await send({ ...parent, action: 'scorecard' });
+  assert.equal(regular.status, 503);
+  assert.equal(regular.body.code, 'ordinary-intake');
+  const withInvite = await send(parent);
+  assert.equal(withInvite.status, 503);
+  assert.equal(withInvite.body.code, undefined);
+  assert.equal(reports.length, 0);
+});
