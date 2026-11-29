@@ -1,0 +1,151 @@
+/* Cutout garments share the page surface. A low elliptical field follows the
+   silhouette while every product, size chart and working floor stays true. */
+@media screen {
+  .shop-showcase,
+  .apparel-showcase {
+    background: #f3efe4;
+    border-bottom-right-radius: 66% clamp(2rem, 5vw, 4.8rem);
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+  }
+
+  .shop-masthead,
+  .apparel-masthead {
+    border-bottom: 0;
+    padding-bottom: clamp(.65rem, 1.8vw, 1.5rem);
+  }
+
+  .shop-showcase .catalogue {
+    column-gap: clamp(1.6rem, 6.5vw, 6.2rem);
+  }
+
+  .catalogue-photo,
+  .piece-photos,
+  .pt-photo {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .catalogue-photo::before,
+  .piece-photos::before,
+  .pt-photo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 12% 0 3%;
+    border-radius: 88% 38% 47% 23% / 77% 39% 56% 27%;
+    background: linear-gradient(145deg, #d4d5c5, #e3e3d6 58%, #efede3);
+    pointer-events: none;
+  }
+
+  .shop-showcase .catalogue-item:last-of-type .catalogue-photo::before,
+  #hoodie .piece-photos::before,
+  .pt-frame:nth-of-type(even) .pt-photo::before {
+    border-radius: 43% 75% 37% 60% / 57% 79% 34% 43%;
+    background: linear-gradient(145deg, #e1cab7, #eadbcb 58%, #f0e9dd);
+  }
+
+  .shop-showcase .catalogue-item > div {
+    padding-top: clamp(.85rem, 1.8vw, 1.5rem);
+    border-top: 0;
+  }
+
+  .shop-showcase .cut-options { border-top: 0; }
+  .shop-showcase .cut-options a { border-color: #bab9a9; }
+
+  .shop-offers {
+    gap: clamp(.85rem, 2.5vw, 2.3rem);
+    margin-block: clamp(2rem, 5vw, 4.8rem) 1rem;
+  }
+  .shop-offers .mat-feature,
+  .shop-offers .event-feature {
+    border: 0;
+    padding: clamp(1.6rem, 4vw, 3.75rem);
+  }
+  .shop-offers .mat-feature { border-radius: 1.3rem 4.5rem 1.3rem 1.3rem; }
+  .shop-offers .event-feature { border-radius: 1.3rem 1.3rem 4.5rem 1.3rem; }
+  .shop-help { padding-block: clamp(2rem, 5vw, 4rem); }
+
+  .apparel-range { column-gap: clamp(1.5rem, 5.6vw, 5rem); }
+  .piece-photos {
+    border-radius: 1.15rem 2.2rem 1.35rem 1.15rem;
+  }
+  .gallery-tabs {
+    width: fit-content;
+    max-width: 100%;
+    margin: .6rem auto .3rem;
+    border: 0;
+    gap: .15rem;
+    background: #e6e3d6;
+    border-radius: 2rem;
+    padding: .2rem;
+  }
+  .gallery-tabs label {
+    flex: 0 1 auto;
+    padding-inline: clamp(.7rem, 1.45vw, 1.3rem);
+    border-radius: 2rem;
+    text-align: center;
+  }
+  .apparel-glimpse { border: 0; }
+  .apparel-request { border-top: 0; }
+  .apparel-fit-guide { border-top: 0; }
+
+  .toa-portrait { border-radius: 48% 48% 21% 8% / 28% 28% 16% 6%; }
+  .toa-shop { border-radius: 2rem; }
+
+  .pt-release {
+    border-top: 0;
+    padding-top: clamp(2.1rem, 5vw, 4rem);
+  }
+  .pt-steps { border: 0; }
+
+  /* Only the masthead and surrounding sections of the mat page are shaped.
+     The measured sheet, its grid and the interactive mats keep square edges. */
+  .mat-masthead {
+    border: 0;
+    border-bottom-right-radius: 64% clamp(1.8rem, 4.4vw, 4rem);
+    padding-bottom: clamp(3.1rem, 6vw, 5.5rem);
+    background: radial-gradient(ellipse at 96% -50%, #475044, transparent 69%), #242b23;
+  }
+  .mat-masthead + .designer-section { border-top: 0; }
+  .mat-colour-options label { border-radius: 1rem; }
+  #mat-enquiry .panel {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+
+  .orders .aux-hero {
+    border-bottom: 0;
+    border-bottom-right-radius: 73% clamp(2.2rem, 5vw, 4.5rem);
+    padding-bottom: clamp(3.6rem, 7.5vw, 6.8rem);
+  }
+  .orders .grid-3 .card,
+  .orders .section-tight .panel {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    padding-inline: 0;
+  }
+  .orders .grid-3, .orders .grid-4 { column-gap: clamp(1.5rem, 4.2vw, 3.7rem); }
+  .orders .grid-3 .card { border-radius: 0; }
+  .orders .grid-3 .card p { max-width: 39ch; }
+  .orders .step-num { border-radius: 50%; }
+}
+
+@media screen and (min-width: 760px) {
+  .shop-showcase .catalogue-item:last-of-type,
+  .apparel-range #hoodie {
+    margin-top: clamp(1.5rem, 3.6vw, 3.6rem);
+  }
+  .shop-offers { align-items: start; }
+  .shop-offers .event-feature { margin-top: clamp(1.4rem, 3.4vw, 3.5rem); }
+  .orders .grid-3 .card:nth-child(2) { margin-top: 1.15rem; }
+  .orders .grid-3 .card:nth-child(3) { margin-top: 2.3rem; }
+}
+
+@media screen and (max-width: 680px) {
+  .shop-showcase .catalogue { row-gap: 1.4rem; }
+  .orders .grid-3 .card { padding-block: .85rem; }
+  .toa-portrait { border-radius: 32% 1rem 30% 1rem / 21% 1rem 20% 1rem; }
+}
