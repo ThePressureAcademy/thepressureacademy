@@ -114,7 +114,7 @@
                 action="https://formspree.io/f/meerjgde"
                 method="POST"
               >
-                <h2>General enquiry</h2>
+                <h2 id="enquiry-heading">General enquiry</h2>
                 <input type="hidden" name="intent" value="contact" />
                 <input type="hidden" name="source" value="contact-page" />
                 <div class="field-grid">
@@ -192,6 +192,17 @@
       initMobileNav();
       initCart();
       enhanceCaptureForms();
+
+      const topic = document.querySelector('select[name="topic"]');
+      const heading = document.getElementById("enquiry-heading");
+      function reflectTopic() {
+        heading.textContent = topic.value && topic.value !== "other" ? topic.selectedOptions[0].textContent + " enquiry" : "General enquiry";
+      }
+      const linkedTopic = new URLSearchParams(location.search).get("topic");
+      if (linkedTopic && [...topic.options].some(option => option.value === linkedTopic)) topic.value = linkedTopic;
+      topic.addEventListener("change", reflectTopic);
+      topic.form.addEventListener("reset", () => queueMicrotask(reflectTopic));
+      reflectTopic();
 
       // Visual Performance Layer: route intensity + media governance.
       initMotion();

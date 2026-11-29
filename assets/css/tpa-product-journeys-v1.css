@@ -1,0 +1,97 @@
+/* Product destinations use the Academy type and colour tokens. */
+.shop-directions { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,4vw,4rem); padding-block:1rem; color:#24291f; }
+.shop-path { min-width:0; }
+.path-picture { display:block; position:relative; min-height:9rem; height:clamp(11rem,20vw,19rem); overflow:hidden; border-radius:2.5rem 5rem 1.25rem 1.25rem; }
+.cloth-window { display:block; position:relative; background:#b96c54; overflow:hidden; }
+.cloth-window img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 55%; }
+.path-floor .path-picture { border-radius:5rem 2.5rem 1.25rem 1.25rem; }
+.floor-schematic,.order-example .sample-mats { background-color:#d6d7ca; background-image:linear-gradient(#81867530 1px,transparent 1px),linear-gradient(90deg,#81867530 1px,transparent 1px); background-size:15px 15px; }
+.floor-schematic { display:grid; place-items:center; }
+.sample-mats { width:min(60%,13rem); aspect-ratio:5/4; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(2,1fr); gap:2px; }
+.sample-mats i { background:repeating-linear-gradient(0deg,#39403b 0 3px,#454c45 3px 4px); }
+.sample-mats i:nth-child(even) { background:repeating-linear-gradient(0deg,#a35338 0 3px,#ae6044 3px 4px); }
+.shop-path > div { padding:1rem .2rem; }
+.shop-path h2 { color:#24291f; font-size:clamp(1.7rem,3vw,2.85rem); margin:.25rem 0; }
+.shop-path h2 a { color:inherit; text-decoration:none; }
+.shop-path p { margin:.35rem 0 .65rem; }
+.shop-path .kicker { color:#763e25; }
+.shop-path .text-link { color:#633b25; }
+.shop-training-line { padding-block:2.2rem; }
+.order-example { display:flex; gap:1.25rem; align-items:center; margin-block:1.8rem 0; }
+.order-example .sample-mats { width:7.5rem; padding:.6rem; flex-shrink:0; border-radius:1rem .2rem 1rem .2rem; }
+.order-example figcaption { display:grid; gap:.25rem; }
+.order-example figcaption a { width:fit-content; }
+
+.mat-masthead .tatami-intro { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(17rem,.85fr); gap:clamp(1.5rem,6vw,5rem); align-items:center; }
+.mat-masthead .tatami-intro > div:first-child { display:block; }
+.mat-masthead .tatami-intro > .quick-floor { display:grid; grid-template-columns:1fr; gap:.35rem; padding:1.1rem 1.25rem; background:#e8e7d8; color:#202a23; border-radius:1.6rem 3.2rem 1.5rem .45rem; }
+.quick-floor-head,.quick-floor-links { display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; justify-content:space-between; }
+.quick-floor-preview { display:grid; place-items:center; background:#d0d2c4; background-image:linear-gradient(#a2a49b55 1px, transparent 1px),linear-gradient(90deg,#a2a49b55 1px,transparent 1px); background-size:12px 12px; border-radius:.6rem; padding:.5rem; }
+.quick-floor-preview svg { width:100%; height:clamp(5.5rem,12vw,9rem); }
+.quick-floor select { color:#17251a; background:#faf9f2; font:inherit; border:1px solid #7f877a; border-radius:.45rem; min-height:44px; padding:0 .6rem; }
+.quick-floor p { font-size:.88rem; margin:0; color:#414c41; }
+.quick-floor-links a { display:inline-flex; align-items:center; min-height:38px; font-weight:650; text-decoration:underline; text-underline-offset:.18em; color:#263e30; }
+.quick-floor[hidden],.mat-masthead .tatami-intro > .quick-floor[hidden] { display:none; }
+
+.training-flow .seminar-detail .pixley-poster-grid { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:clamp(1.2rem,3vw,3rem); }
+.event-portrait { width:min(100%,24rem); aspect-ratio:1.24; align-self:center; justify-self:center; }
+.seminar-detail .dates-shortcut { display:inline-flex; min-height:44px; align-items:center; margin-left:1rem; }
+.training-flow .seminar-detail .seminar-ticket { grid-column:1 / -1; }
+.named-seminars { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; }
+.named-seminars > div { display:block; min-width:0; padding:.75rem .3rem; }
+.named-seminars dt { margin:0 0 .45rem; }
+.named-seminars dd { margin:0; }
+.named-seminars .pixley-choices a { display:inline-flex; align-items:center; min-height:44px; }
+.event-support { align-self:start; }
+.event-support .pixley-kit-disclosure summary,.event-support .pixley-kit-disclosure p { color:#f7eedc; }
+.event-alert { max-width:32rem; width:100%; }
+.event-alert .pixley-date-alert { margin:0; }
+.sample-sheet { margin:0; width:min(100%,28rem); }
+.sample-sheet a { display:block; color:#242c22; font-weight:700; text-decoration:none; }
+.sample-sheet img { width:100%; height:auto; display:block; box-shadow:0 .4rem 1.2rem #37290c28; }
+.sample-sheet a span { display:block; padding:.5rem 0; text-decoration:underline; text-underline-offset:.2em; }
+.sample-facts { margin-top:1.25rem; }
+.sample-facts .bp-spec { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.inspect-detail { display:inline-block; padding:.5rem 0; }
+#garment-detail { box-sizing:border-box; width:min(58rem,94vw); max-height:90dvh; overflow:auto; padding:1rem; background:#f6f3e8; color:#20251f; border:0; border-radius:1.3rem; }
+#garment-detail::backdrop { background:#121512b8; }
+#garment-detail h2 { margin:0 0 .35rem; font-size:1.5rem; }
+#garment-detail form { margin:0 0 .5rem; }
+#garment-detail button { background:#252e25; color:white; min-height:44px; }
+.detail-scroll { width:100%; height:clamp(13rem,62dvh,43rem); overflow:auto; background:#d8d6c9; border-radius:.7rem; }
+.detail-scroll img { display:block; width:1086px; min-width:1086px; height:1448px; max-width:none; }
+.look-detail { width:min(100% - 2.4rem,38rem); margin:1.5rem auto; }
+.look-detail .cloth-window { border-radius:2rem .7rem 2rem .7rem; height:clamp(7rem,18vw,12rem); }
+.look-detail figcaption { margin:.55rem 0; }
+.pt-layout .look-position { margin:0; font-family:var(--font-mono,monospace); font-size:.88rem; color:#42503e; grid-column:1/-1; }
+:where(.shop-directions,.quick-floor,.sample-sheet,.look-detail,#garment-detail) :focus-visible { outline:3px solid #894224; outline-offset:3px; }
+
+@media(max-width:700px) {
+  .shop-directions { grid-template-columns:1fr; gap:1rem; }
+  .path-picture { height:7.5rem; min-height:0; border-radius:1rem 2.3rem .75rem .75rem; }
+  .floor-schematic .sample-mats { height:87%; width:auto; }
+  .shop-path > div { padding:.65rem .15rem; }
+  .mat-masthead .tatami-intro { display:flex; flex-direction:column; align-items:stretch; gap:.55rem; }
+  .mat-masthead .tatami-intro > div:first-child { display:contents; }
+  .mat-masthead .tatami-intro .kicker,.mat-masthead .tatami-intro h1,.mat-masthead .tatami-intro .tatami-price,.mat-masthead .tatami-intro .lead { margin:0; }
+  .mat-masthead .tatami-intro > .quick-floor { order:1; border-radius:1.25rem 2.7rem 1rem .4rem; }
+  .mat-masthead .hero-actions,.mat-masthead .mat-spec-link { order:2; }
+  .training-flow .seminar-detail .pixley-poster-grid { display:grid; grid-template-columns:minmax(0,1fr) 4.8rem; gap:.85rem .5rem; }
+  .seminar-detail .pixley-poster-grid > div:first-child { grid-column:1/-1; }
+  .seminar-detail .pixley-poster-grid { position:relative; }
+  .seminar-detail .pixley-poster-grid h1 { max-width:calc(100% - 5rem); }
+  .seminar-detail .event-portrait { grid-area:auto; position:absolute; top:2.45rem; right:0; width:clamp(4.6rem,21vw,7rem); aspect-ratio:.85; }
+  .event-support,.event-alert { grid-column:1/-1; }
+  .seminar-detail .dates-shortcut { margin-left:0; }
+  .named-seminars { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .named-seminars .pixley-choices a { padding-inline:.35rem; }
+  .sample-facts .bp-spec { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem .8rem; }
+  .sample-facts .bp-spec > div { display:block; }
+  .sample-sheet { max-width:24rem; }
+  .pt-layout .look-position { grid-column:auto; }
+}
+@media(max-width:380px) {
+  .named-seminars { grid-template-columns:minmax(0,1fr); }
+}
+.range-size { display:inline-flex; align-items:center; gap:.55rem; flex-wrap:wrap; font-weight:650; margin-right:.65rem; }
+.range-size select { min-height:44px; font:inherit; border:1px solid #8b8d7e; background:#f6f4ea; color:#212a20; border-radius:.55rem; padding:0 .55rem; }

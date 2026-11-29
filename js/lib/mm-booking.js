@@ -9,6 +9,7 @@ const receipt = document.getElementById("formSuccess");
 function showOffer() {
   const option = offers.selectedOptions[0];
   form.elements.intent.value = option.dataset.intent;
+  document.getElementById("enquiry-heading").textContent = option.textContent.split(" · ")[0];
   document.getElementById("enquiry-detail").textContent = option.dataset.detail;
   button.textContent = option.dataset.submit;
 }

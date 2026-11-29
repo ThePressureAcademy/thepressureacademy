@@ -6,6 +6,7 @@ enhanceCaptureForms();
 const reel = document.querySelector(".pt-reel");
 const frames = Array.from(reel.querySelectorAll(".pt-frame"));
 const status = document.querySelector(".pt-status");
+const positionLabel = document.querySelector(".look-position");
 let activeIndex = -1;
 let repaint = 0;
 
@@ -21,6 +22,8 @@ function syncControls() {
       link.tabIndex = position === index ? 0 : -1;
     }
   }
+  positionLabel.hidden = false;
+  positionLabel.textContent = "Photo " + (index + 1) + " of " + frames.length;
   if (activeIndex !== -1) status.textContent = frames[index].querySelector("img").alt;
   activeIndex = index;
 }

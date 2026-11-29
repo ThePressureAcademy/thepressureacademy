@@ -48,6 +48,7 @@
     <link rel="stylesheet" href="/assets/css/tpa-mat-specs-v1.css" />
     <link rel="stylesheet" href="/assets/css/tpa-flow-v1.css" />
     <link rel="stylesheet" href="/assets/css/tpa-flow-shop-v1.css" />
+    <link rel="stylesheet" href="/assets/css/tpa-product-journeys-v1.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -100,6 +101,14 @@
               <a class="btn-ghost" href="#mat-enquiry">Request a mat pre-order</a>
             </div>
             <a class="mat-spec-link" href="#mat-specifications">Check specifications and quote timing</a>
+          </div>
+          <div class="quick-floor" id="quick-floor" hidden>
+            <div class="quick-floor-head"><strong>Your floor</strong><span id="quick-floor-size"></span></div>
+            <div class="quick-floor-preview" aria-hidden="true"></div>
+            <label for="quick-floor-colour">Try a colour on the first mat</label>
+            <select id="quick-floor-colour"></select>
+            <p id="quick-floor-note" role="status"></p>
+            <div class="quick-floor-links"><a href="#floor-planner">Open the full editor</a><a href="#calculator">Quick area estimate</a></div>
           </div>
 
         </div>
@@ -204,6 +213,8 @@
               <button type="button" class="btn" id="designer-use">Use this layout in my enquiry</button>
               <a class="text-link" id="designer-academy" href="/academy-orders/?type=both#order-enquiry">Use this floor in an academy quote</a>
               <button type="button" id="designer-share">Copy plan link</button>
+              <button type="button" id="designer-save">Save on this device</button>
+              <button type="button" id="designer-forget" hidden>Forget saved floor</button>
               <label id="designer-share-fallback" hidden>Plan link<input id="designer-share-url" type="url" readonly /></label>
             </div>
           </div>
