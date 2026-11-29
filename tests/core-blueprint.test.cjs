@@ -22,7 +22,10 @@ test('the free Core System uses its static preview before the generic Blueprint 
   assert.equal(match('/blueprints/another-title/').dest, '/blueprints/_blueprint/index.html');
   assert.match(page, /<section[^>]+id="preview"/);
   const publicPdfs = new Set([...page.matchAll(/href="([^"]+\.pdf)"/g)].map(m => m[1]));
-  assert.deepEqual([...publicPdfs], ['/assets/blueprints/pressure-blueprint-preview-v2.pdf']);
+  assert.deepEqual([...publicPdfs], ['/assets/blueprints/pressure-blueprint-preview-v3.pdf']);
+  const oldPreview = match('/assets/blueprints/pressure-blueprint-preview-v2.pdf');
+  assert.equal(oldPreview.status, 308);
+  assert.ok(publicPdfs.has(oldPreview.headers.Location));
 });
 
 test('native PDF requests need only an email, accept an optional class date and keep the governed inbox labels', () => {

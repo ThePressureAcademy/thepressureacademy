@@ -1,12 +1,12 @@
 /**
- * The Pressure Academy — retention / analytics event layer.
+ * The Pressure Academy: retention / analytics event layer.
  *
  * TRUTH: no analytics or retention provider is installed. Events fired here
  * buffer to `window.__tpaEvents` and log via console.debug. Nothing leaves
  * the browser until a sender is registered (see registerSender / klaviyo-events.js).
  *
  * Canonical event names are the contract for future Klaviyo / analytics
- * wiring — do not rename without updating
+ * wiring: do not rename without updating
  * docs/PRESSURE_ACADEMY_EVENT_TRACKING_REGISTER.md (trigger + payload contract
  * per event) and docs/PRESSURE_ACADEMY_HYBRID_COMPOSABLE_ARCHITECTURE.md.
  */

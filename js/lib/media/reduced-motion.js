@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — motion capability gates.
+ * The Pressure Academy: motion capability gates.
  *
  * Answers one question for the rest of the media layer: is this browser /
  * device / user a place where motion should run at all? Fail-closed: any

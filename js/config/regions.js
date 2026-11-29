@@ -1,10 +1,9 @@
 /**
- * The Pressure Academy — region / currency / logistics configuration.
+ * The Pressure Academy: region / currency / logistics configuration.
  *
  * TRUTH: only Australian operation exists today. Everything else is a
  * planned-expansion placeholder so international support is a config change,
- * not a rewrite. No UI may claim active global fulfilment from this file —
- * `status` gates every claim.
+ * not a rewrite. No UI may claim active global fulfilment from this file. The region status gates each claim.
  */
 
 export const baseCurrency = "AUD";
@@ -35,7 +34,7 @@ export const regions = [
 export const shippingZones = [
   {
     id: "au-parcel",
-    label: "Australia — apparel parcel",
+    label: "Apparel parcel within Australia",
     regionId: "au",
     goods: "apparel",
     status: "planned", // no carrier account connected
@@ -43,7 +42,7 @@ export const shippingZones = [
   },
   {
     id: "au-freight",
-    label: "Australia — mat freight (heavy goods)",
+    label: "Mat freight within Australia (heavy goods)",
     regionId: "au",
     goods: "mats",
     status: "planned",
@@ -52,7 +51,7 @@ export const shippingZones = [
   },
   {
     id: "intl-parcel",
-    label: "International — apparel parcel",
+    label: "International apparel parcel",
     regionId: null,
     goods: "apparel",
     status: "planned",

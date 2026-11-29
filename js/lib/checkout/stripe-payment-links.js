@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — Stripe Payment Link checkout adapter.
+ * The Pressure Academy: Stripe Payment Link checkout adapter.
  *
  * SCOPE (deliberately small): Payment Links are hosted checkout pages on
  * stripe.com. This adapter only validates a funnel entry and performs the
@@ -11,20 +11,20 @@
  * - Checkout is available ONLY when status === "open" AND checkoutProvider
  *   === "stripe_payment_link" AND checkoutUrl is a real https URL.
  * - Anything else returns an unavailable action with a stated reason, and
- *   attempting it fires `seminar_checkout_unavailable` — demand on a closed
+ *   attempting it fires `seminar_checkout_unavailable`: demand on a closed
  *   funnel is a signal, not an error.
  * - `seminar_checkout_started` and `purchase_redirect_started` fire ONLY on a
  *   real redirect to a real checkout URL.
  *
  * A later swap to Shopify/SamCart is a sibling adapter with the same action
- * shape — funnel pages depend on checkoutAction(), not on Stripe.
+ * shape: funnel pages depend on checkoutAction(), not on Stripe.
  */
 
 import { track, EVENTS } from "../events.js";
 
 export const PROVIDER = "stripe_payment_link";
 
-/** Validation detail for one funnel entry. Pure — no side effects. */
+/** Validation detail for one funnel entry. Pure: no side effects. */
 export function validateCheckout(funnel) {
   const reasons = [];
   if (!funnel || typeof funnel !== "object") {
@@ -52,9 +52,9 @@ export function validateCheckout(funnel) {
  * Build the safe checkout action for a funnel entry.
  *
  * Returns:
- *   { available: true,  url, start() }  — start() fires the checkout events
+ *   { available: true,  url, start() } : start() fires the checkout events
  *                                          and redirects to the Payment Link.
- *   { available: false, reasons, start() } — start() fires
+ *   { available: false, reasons, start() }: start() fires
  *                                          `seminar_checkout_unavailable` and
  *                                          does NOT navigate. UI must already
  *                                          be showing the honest fallback.

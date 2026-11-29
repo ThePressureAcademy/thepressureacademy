@@ -13,8 +13,8 @@
  *   4. If invalid → redirect to gate with error param
  *
  * Environment variables required (set in Vercel dashboard):
- *   SESSION_SECRET          — random 32+ char string (same as portal-serve.js)
- *   PORTAL_INVITE_TOKENS    — comma-separated list of valid invite tokens
+ *   SESSION_SECRET        : random 32+ char string (same as portal-serve.js)
+ *   PORTAL_INVITE_TOKENS  : comma-separated list of valid invite tokens
  *                             Example: <GENERATE_PRIVATE_RANDOM_TOKEN_2_DO_NOT_USE_THIS_PLACEHOLDER>,<GENERATE_PRIVATE_RANDOM_TOKEN_1_DO_NOT_USE_THIS_PLACEHOLDER>
  *
  * Operating notes for Kirsty:
@@ -119,7 +119,7 @@ module.exports = function handler(req, res) {
     return res.redirect(302, GATE_URL + '?error=invalid-token');
   }
 
-  // Token is valid — issue session
+  // Issue a session for the validated token.
   const familyId = hashToken(token, secret); // anonymised, not the raw token
   const sessionValue = createSession(familyId, secret);
 

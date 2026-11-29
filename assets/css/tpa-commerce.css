@@ -1,8 +1,8 @@
 /* ============================================================
-   The Pressure Academy — commerce design system (v1)
+   The Pressure Academy: commerce design system (v1)
    Shared by /shop, /seminars, /blueprints, /campaigns, /contact,
    /academy-orders. The homepage keeps its own inline CSS.
-   Cache discipline: assets/* is served immutable — bump ?v= on
+   Cache discipline: assets/* is served immutable: bump ?v= on
    every edit to this file.
    ============================================================ */
 

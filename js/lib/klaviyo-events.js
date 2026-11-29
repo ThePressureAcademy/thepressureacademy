@@ -1,15 +1,15 @@
 /**
- * The Pressure Academy — Klaviyo retention adapter boundary.
+ * The Pressure Academy: Klaviyo retention adapter boundary.
  *
  * TRUTH: no Klaviyo account is connected. This adapter accepts the canonical
  * events from js/lib/events.js and does nothing until a public key is
- * present. It never sends email or SMS itself — Klaviyo flows do that once
+ * present. It never sends email or SMS itself. Klaviyo flows do that once
  * this boundary is live and flows are built in Klaviyo.
  *
  * To go live:
  * 1. Create the Klaviyo account; put the PUBLIC site key on the page via
  *      window.__TPA_KLAVIYO = { publicKey: "XXXXXX" }
- *    (private keys are server-side only — see .env.example: KLAVIYO_*).
+ *    (private keys are server-side only: see .env.example: KLAVIYO_*).
  * 2. Load Klaviyo's client script per their docs.
  * 3. Call `connectKlaviyo()` once on each commerce page (already structured
  *    as a registered sender against the local event layer).
@@ -39,7 +39,7 @@ export function isConfigured() {
 
 /**
  * Send one event to Klaviyo. Safe no-op while unconfigured.
- * Returns { sent, reason } — never throws in page flow.
+ * Returns { sent, reason }: never throws in page flow.
  */
 export function sendToKlaviyo(entry) {
   if (!isConfigured()) {

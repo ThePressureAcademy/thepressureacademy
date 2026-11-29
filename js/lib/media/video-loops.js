@@ -1,5 +1,5 @@
 /**
- * The Pressure Academy — video loop layer (poster-first, fail-closed).
+ * The Pressure Academy: video loop layer (poster-first, fail-closed).
  *
  * Markup contract: an element carries `data-video-loop="<manifest-key>"`.
  * The element IS the poster/fallback surface (gradient or poster image via
@@ -69,7 +69,7 @@ function activate(el, entry, key) {
       .catch(() => fail("autoplay_rejected"));
   }
 
-  // Pause offscreen, resume near viewport — no wasted decode work.
+  // Pause offscreen, resume near viewport: no wasted decode work.
   const visibility = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {

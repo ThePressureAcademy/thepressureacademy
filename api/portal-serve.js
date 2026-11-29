@@ -1,7 +1,7 @@
 /**
  * api/portal-serve.js
  * ─────────────────────────────────────────────────────────────────────────────
- * Portal route handler — real server-side auth gate.
+ * Authentication handler for member portal routes.
  *
  * All /mastery-method/portal/(dashboard|library|module|account|progress) routes are
  * rewritten here via vercel.json before any HTML is returned to the browser.
@@ -14,8 +14,7 @@
  *   5. If valid → read the portal HTML file and return it
  *
  * The HTML files live on disk and are bundled with this function via
- * vercel.json "includeFiles". This means portal HTML is NEVER served
- * statically — it only comes through this function after auth passes.
+ * vercel.json "includeFiles". The portal HTML is served by this function after authentication.
  *
  * Environment variables required (set in Vercel dashboard):
  *   SESSION_SECRET:       random 32+ character string for HMAC signing
@@ -186,7 +185,7 @@ module.exports = function handler(req, res) {
     return res.redirect(302, GATE_URL + '?error=invalid-token');
   }
 
-  // Sanitise page parameter — only lowercase alpha chars allowed
+  // Only allow lowercase letters in the page parameter.
   const raw = req.query.page || '';
   const page = raw.replace(/[^a-z]/g, '');
   if (!ALLOWED_PAGES.includes(page)) {
